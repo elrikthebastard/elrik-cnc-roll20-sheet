@@ -16,14 +16,16 @@ The sheet automates arithmetic and repetitive bookkeeping where practical. Rules
 
 ## Latest Development Build
 
-**v0.21.54.23.63** is available in this repository. The update for Roll20’s sheet catalogue is in [draft PR #15715](https://github.com/Roll20/roll20-character-sheets/pull/15715).
+**v0.21.54.23.68** is available in this repository.
 
+- Paste a spell into the Spellbook, preview the fields, and add it as an editable card.
+- Record languages on Core and enter EXP manually on the Monster tab.
 - Filter saved Spellbook entries by spell name and spell level.
 - Build characters with the Archer or 2018 Ethereal Knight class.
 - Use the Monster tab for creature stat blocks.
 - Roll Intuition as an Intelligence check with its +2 bonus. Live retesting is pending.
 
-See the [release notes](docs/RELEASE-NOTES-0.21.54.23.63.md) for this build.
+See the [release notes](docs/RELEASE-NOTES-0.21.54.23.68.md) for this build.
 
 ## Current Goals
 

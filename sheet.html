@@ -1,6 +1,6 @@
 <!-- =========================================================
      C&C ROLL20 CHARACTER SHEET
-     VERSION: 0.21.54.23.63
+     VERSION: 0.21.54.23.68
      BASE: 0.17.2
      STATUS: TEST BUILD
      BUILD: Submission Copy Cleanup
@@ -74,6 +74,11 @@
             <button type="action" name="act_builder_open" class="sheet-builder-launch sheet-builder-launch-rebuild" title="Reopen the Character Builder">REBUILD CHARACTER</button>
 
         </header>
+
+        <section class="sheet-panel sheet-core-languages">
+            <label for="cc-core-languages">Languages</label>
+            <textarea id="cc-core-languages" name="attr_character_languages" rows="2"></textarea>
+        </section>
 
 
 
@@ -3625,7 +3630,7 @@
 <section class="sheet-panel sheet-spellbook-panel">
             <div class="sheet-section-title">
                 <h2>Spellbook</h2>
-                <span>Use +Add to create a row, then expand it and drag a Compendium spell onto the card.</span>
+                <span>Paste a spell below, or use +Add and expand the new card for a Compendium drop.</span>
             </div>
 
             <div class="sheet-spell-drop-hint">
@@ -3639,6 +3644,20 @@
                 <button type="action" name="act_sortspellsbylevel">Sort by Level</button>
                 <span name="attr_spellbook_search_status" aria-live="polite"></span>
             </div>
+
+            <details class="sheet-spell-paste">
+                <summary>Paste a Spell</summary>
+                <label>Paste one spell, starting with its name
+                    <textarea name="attr_spell_paste" rows="6"></textarea>
+                </label>
+                <button type="action" name="act_spellpastepreview">Preview</button>
+                <label>Review and edit the imported fields
+                    <textarea name="attr_spell_paste_draft" rows="8"></textarea>
+                </label>
+                <input type="hidden" name="attr_spell_paste_source">
+                <button type="action" name="act_spellpasteadd">Add to Spellbook</button>
+                <p><span name="attr_spell_paste_status" aria-live="polite"></span></p>
+            </details>
 
             <fieldset class="repeating_spells">
                 <input type="hidden" class="sheet-spellbook-filtered" name="attr_spellbook_filtered" value="0">
@@ -3696,6 +3715,7 @@
 
                                 <div class="sheet-spell-actions">
                                     <button type="action" class="sheet-cast-button" name="act_castspell">CAST</button>
+                                    <input type="hidden" class="sheet-spell-compendium-link" name="attr_spell_compendium" value="">
                                     <button type="compendium" class="sheet-compendium-button" name="attr_spell_compendium" accept="uniqueName" title="Open Compendium entry"></button>
                                 </div>
                             </div>
@@ -4282,7 +4302,7 @@
     <div class="sheet-page sheet-page-monster">
         <header class="sheet-page-header"><h2>Monster</h2></header>
         <section class="sheet-monster-panel">
-            <div class="sheet-monster-grid"><label>Monster name<input type="text" name="attr_monster_name"></label><label>Hit dice / level<input type="text" name="attr_monster_hd"></label><label>Current HP<input type="text" name="attr_monster_hp"></label><label>Max HP<input type="text" name="attr_monster_hp_max"></label><label>AC<input type="text" name="attr_monster_ac"></label><label>SR<input type="text" name="attr_monster_sr"></label><label>Movement<input type="text" name="attr_monster_move"></label><label>Saves<input type="text" name="attr_monster_saves"></label><label>Intelligence<input type="text" name="attr_monster_intelligence"></label><label>Alignment / disposition<input type="text" name="attr_monster_alignment"></label><label>Type<input type="text" name="attr_monster_type"></label><label>Treasure<input type="text" name="attr_monster_treasure"></label><label>Size<input type="text" name="attr_monster_size"></label></div>
+            <div class="sheet-monster-grid"><label>Monster name<input type="text" name="attr_monster_name"></label><label>Hit dice / level<input type="text" name="attr_monster_hd"></label><label>Current HP<input type="text" name="attr_monster_hp"></label><label>Max HP<input type="text" name="attr_monster_hp_max"></label><label>AC<input type="text" name="attr_monster_ac"></label><label>SR<input type="text" name="attr_monster_sr"></label><label>Movement<input type="text" name="attr_monster_move"></label><label>Saves<input type="text" name="attr_monster_saves"></label><label>Intelligence<input type="text" name="attr_monster_intelligence"></label><label>Alignment / disposition<input type="text" name="attr_monster_alignment"></label><label>Type<input type="text" name="attr_monster_type"></label><label>Treasure<input type="text" name="attr_monster_treasure"></label><label>EXP<input type="number" name="attr_monster_exp" min="0" step="1"></label><label>Size<input type="text" name="attr_monster_size"></label></div>
             <div class="sheet-monster-actions"><label>Initiative modifier<input type="number" name="attr_monster_init" value="0"></label> <button type="roll" value="&amp;{template:default} {{name=@{monster_name}}} {{Initiative=[[1d10 + (@{monster_init}) &amp;{tracker}]]}}">Roll Initiative</button></div>
         </section>
         <section class="sheet-monster-panel">
@@ -4517,14 +4537,15 @@
         <div class="sheet-footer-bar">
             <label for="cc-footer-help" class="sheet-footer-help-link">Help &amp; Documentation</label>
             <span class="sheet-footer-sep">·</span>
-            <span>Sheet v0.21.54.23.63 Monster Stat Blocks</span>
+            <span>Sheet v0.21.54.23.68 Spellbook Paste Import</span>
         </div>
 
         <div class="sheet-footer-help-content">
             <div class="sheet-help-header">
                 <div class="sheet-kicker">CASTLES &amp; CRUSADES</div>
                 <h2>Help &amp; Documentation</h2>
-                <p><strong>Sheet v0.21.54.23.63 Monster Stat Blocks</strong></p>
+        <p>Use Languages on Core to record languages your character knows. Enter monster EXP manually on the Monster tab for reference.</p>
+                <p><strong>Sheet v0.21.54.23.68 Spellbook Paste Import</strong></p>
             </div>
 
             <section class="sheet-panel sheet-help-panel">
@@ -4627,6 +4648,15 @@
                 <label for="cc-help-magic" class="sheet-help-summary">Magic &amp; Spell Resources</label>
                 <div class="sheet-help-content">
                     <p><strong>Magic</strong> is the character's spellbook and spell-management page. Memorized spells are surfaced on Core for quick use during play.</p>
+                    <h3>Paste a spell into the Spellbook</h3>
+                    <ol>
+                        <li>On <strong>Magic</strong>, open <strong>Paste a Spell</strong> above the spell cards.</li>
+                        <li>Paste one complete spell, starting with its name and any class levels. Book shorthand such as <strong>CT</strong>, <strong>R</strong>, <strong>D</strong>, <strong>SV</strong>, <strong>SR</strong> and <strong>Comp</strong> works with or without colons.</li>
+                        <li>Click <strong>Preview</strong>. Correct the draft and fill in any missing spell level. For spells with different levels by class, keep the levels and classes in the same order. For example, Bless, Master uses <strong>6/3</strong> with <strong>Cleric / Druid</strong>.</li>
+                        <li>Click <strong>Add to Spellbook</strong> to create a new editable spell card. If the card is hidden by a filter, click <strong>Clear Search</strong>.</li>
+                    </ol>
+                    <p>If a PDF paste includes a second spell heading, copy a single complete entry and preview again. If you change the pasted text after previewing, click <strong>Preview</strong> again before adding the card.</p>
+                    <p>Expand the new card to check the caster and description before casting. <strong>Memorized</strong> shows the spell on Core. For a Compendium import, use <strong>+Add</strong>, expand the card and drag the entry onto it. The Compendium shortcut appears when the card has a linked entry.</p>
                     <p>Spell resources belong to their caster class. Spells-per-day totals are derived from the supported class progression and applicable bonus spells; remaining uses preserve the number of spells spent when daily capacity changes. Newly gained slots become available; recalculation at unchanged capacity does not refill expended spells.</p>
                     <p><strong>Cast</strong> spends the tracked resource where appropriate. <strong>Restore</strong> returns the pool to its calculated total when the player intends to restore spells.</p>
                     <p><strong>Spell damage:</strong> Enter an explicit dice formula in the spell's <strong>Damage</strong> field, such as <strong>1d4+1</strong> or <strong>6d6</strong>. Cast rolls that formula from Magic or Core. <strong>Damage Type</strong> is a label such as fire or lightning; dice entered there are not rolled.</p>
@@ -4676,6 +4706,7 @@
                     <p><strong>Character Builder:</strong> guided race/class/attribute setup, multiple attribute-generation methods, assignment tracking, apply-to-character workflow and rebuild safety lock.</p>
                     <p><strong>Weapons:</strong> Inventory-to-Combat mirroring, duplicate-row reconciliation, 1H/2H damage support, separate attack/damage attributes, Magic Bonus, Weapon Specialization, range/notes and readied-weapon surfacing on Core.</p>
                     <p><strong>Weapon math:</strong> Best BtH, attribute, Misc, Magic and Specialization are reconciled into the displayed Combat modifier. Inventory-linked Magic is controlled by Inventory rather than edited independently on Combat.</p>
+                    <p><strong>Spellbook:</strong> paste and preview book entries, import from the Compendium, filter by name or level and sort by level.</p>
                     <p><strong>Other systems:</strong> Inventory/Load/coinage, transparent AC construction, Turn Undead, spellbook/memorized-spell support, first-pass saving throw bonuses, racial abilities, class abilities and maintenance/rebuild utilities are present in the current test line.</p>
                 </div>
             </section>
@@ -10041,6 +10072,175 @@ on("change:repeating_spells:spell_data", eventInfo => {
     const match = (eventInfo.sourceAttribute || "").match(/^repeating_spells_(.+)_spell_data$/);
     if (match) importSpellRow(match[1]);
 });
+
+const spellPasteLabels = {
+    name: "name", "spell name": "name", level: "level", "spell level": "level",
+    class: "class", list: "class", caster: "class", "caster spell lvl": "class",
+    "casting time": "casting_time", ct: "casting_time", range: "range", r: "range",
+    duration: "duration", d: "duration", save: "save", "saving throw": "save", sv: "save",
+    "spell resistance": "sr", sr: "sr", "target / area": "target", "target/area": "target",
+    target: "target", area: "target", "area of effect": "target",
+    "target/area of effect": "target", "target / area of effect": "target",
+    components: "components", comp: "components", component: "material",
+    material: "material", "material component": "material",
+    damage: "damage", "damage type": "damage_type", description: "description"
+};
+
+const spellPasteFields = {
+    name: "Name", level: "Level", class: "Class", casting_time: "Casting Time",
+    range: "Range", duration: "Duration", save: "Saving Throw", sr: "Spell Resistance",
+    target: "Target / Area", components: "Components", material: "Material",
+    damage: "Damage", damage_type: "Damage Type", description: "Description"
+};
+
+const spellPasteLabelPattern = Object.keys(spellPasteLabels)
+    .sort((a, b) => b.length - a.length)
+    .join("|");
+
+const parseSpellPaste = raw => {
+    const fields = {};
+    const description = [];
+    const lines = String(raw || "").replace(/[\u00a0\u202f]/g, " ")
+        .replace(/\r\n?/g, "\n").trim().split("\n");
+    const labels = new RegExp("(^|[ \\t;]+)(" + spellPasteLabelPattern + ")\\s*:", "gi");
+    // Printed stat lines use uppercase abbreviations and omit the colons.
+    const printedLabels = /(^|[ \t]+)(CT|R|D|SV|SR|Comp)\s+(?=\S)/g;
+    const spellTitle = /^(.+?)(?:[,–—]\s*|\s+)(level\s+\d.*)$/i;
+    let readingDescription = false;
+    let seenHeader = false;
+    for (const line of lines) {
+        if (readingDescription) {
+            if (spellTitle.test(line.trim())) return {multipleSpells: true};
+            description.push(line);
+            continue;
+        }
+        if (!line.trim()) continue;
+
+        const header = line.trim();
+        let matches = Array.from(header.matchAll(labels));
+        if (!matches.length && /^(?:CT|R|D|SV|SR|Comp)\s+/.test(header)) {
+            matches = Array.from(header.matchAll(printedLabels));
+        }
+        if (!matches.length || matches[0].index !== 0) {
+            if (!fields.name && !seenHeader) {
+                const title = header.match(spellTitle);
+                fields.name = title ? title[1].trim() : header;
+                if (title) fields.level = title[2];
+                continue;
+            }
+            if (!seenHeader && !fields.level && /^level\s+\d/i.test(header)) {
+                fields.level = header;
+                continue;
+            }
+            readingDescription = true;
+            description.push(line);
+            continue;
+        }
+
+        seenHeader = true;
+        for (let index = 0; index < matches.length; index++) {
+            const match = matches[index];
+            const key = spellPasteLabels[match[2].toLowerCase()];
+            const start = match.index + match[0].length;
+            if (key === "description") {
+                description.push(header.slice(start).trim());
+                readingDescription = true;
+                break;
+            }
+            const end = index + 1 < matches.length ? matches[index + 1].index : header.length;
+            const value = header.slice(start, end).trim().replace(/[;,]\s*$/, "");
+            if (value) fields[key] = fields[key] ? fields[key] + " / " + value : value;
+        }
+    }
+    fields.description = description.join("\n").trim();
+    if (!fields.material) {
+        const material = fields.description.match(/(?:^|\n)The material components? (?:for|of) this spell (?:is|are)\s+([\s\S]+)$/i);
+        if (material) fields.material = material[1].replace(/\s+/g, " ").trim();
+    }
+
+    const combined = fields.level || fields.class || "";
+    const pairs = combined.replace(/\blevel\s+/gi, "").replace(/([a-z])\s+(?=(?:level\s*)?[0-9]\s+[a-z])/gi, "$1,")
+        .split(/\s*[,;/]\s*/).map(value =>
+        value.match(/^(?:level\s*)?([0-9])\s+([a-z][a-z -]*[a-z])$/i) ||
+        value.match(/^([a-z][a-z -]*[a-z])\s+(?:level\s*)?([0-9])$/i)
+    );
+    if (pairs.length && pairs.every(Boolean)) {
+        const levelFirst = pair => /^\d$/.test(pair[1]);
+        fields.level = pairs.map(pair => levelFirst(pair) ? pair[1] : pair[2]).join("/");
+        fields.class = pairs.map(pair => levelFirst(pair) ? pair[2] : pair[1]).join(" / ");
+    } else if (fields.level) {
+        fields.level = fields.level.replace(/^level\s*/i, "").trim();
+    }
+    return fields;
+};
+
+let spellPasteBusy = false;
+on("clicked:spellpastepreview", () => {
+    if (spellPasteBusy) return;
+    spellPasteBusy = true;
+    getAttrs(["spell_paste"], values => {
+        const spell = parseSpellPaste(values.spell_paste);
+        const draft = spell.name ? Object.entries(spellPasteFields)
+            .map(([key, label]) => label + ": " + (spell[key] || "")).join("\n") : "";
+        setAttrs({
+            spell_paste_draft: draft,
+            spell_paste_source: values.spell_paste || "",
+            spell_paste_status: draft ? "Review the fields, then click Add to Spellbook."
+                : spell.multipleSpells ? "Two spell headings found. Paste one complete spell at a time."
+                    : "Paste a spell starting with its name."
+        }, () => { spellPasteBusy = false; });
+    });
+});
+
+on("clicked:spellpasteadd", () => {
+    if (spellPasteBusy) return;
+    spellPasteBusy = true;
+    getAttrs(["spell_paste", "spell_paste_source", "spell_paste_draft"], values => {
+        if (values.spell_paste !== values.spell_paste_source) {
+            setAttrs({spell_paste_status: "The pasted text changed. Click Preview again."},
+                () => { spellPasteBusy = false; });
+            return;
+        }
+        // The preview keeps each field on its own line and the description last.
+        const spell = {};
+        const lines = String(values.spell_paste_draft || "").split(/\r?\n/);
+        for (const [index, line] of lines.entries()) {
+            const match = line.match(/^([^:]+):\s*(.*)$/);
+            if (!match) continue;
+            const key = spellPasteLabels[match[1].trim().toLowerCase()];
+            if (key === "description") {
+                spell.description = [match[2], ...lines.slice(index + 1)].join("\n").trim();
+                break;
+            }
+            if (Object.prototype.hasOwnProperty.call(spellPasteFields, key)) spell[key] = match[2].trim();
+        }
+
+        const levels = (spell.level || "").split(/\s*\/\s*/);
+        const classes = (spell.class || "").split(/\s*[,;/]\s*/).filter(Boolean);
+        if (!spell.name || levels.some(level => !/^[0-9]$/.test(level)) ||
+            (levels.length > 1 && levels.length !== classes.length)) {
+            setAttrs({spell_paste_status: "Enter a name and a level from 0 to 9. For multiple levels, list one per class in the same order."},
+                () => { spellPasteBusy = false; });
+            return;
+        }
+
+        const rowId = generateRowID();
+        const prefix = spellPrefix(rowId);
+        const updates = {spell_paste_status: "Added " + spell.name + " to the Spellbook."};
+        // Clear the submitted preview so repeated clicks cannot create duplicate rows.
+        updates.spell_paste_draft = "";
+        updates.spell_paste = "";
+        updates.spell_paste_source = "";
+        Object.keys(spellPasteFields).forEach(key => {
+            if (spell[key]) updates[prefix + "spell_" + key] = spell[key];
+        });
+        setAttrs(updates, {silent:true}, () => {
+            spellPasteBusy = false;
+            syncSpellOwnershipRow(rowId);
+        });
+    });
+});
+
 
 const spellDamageExpression = raw => {
     const text = String(raw || "").trim();

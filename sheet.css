@@ -10983,3 +10983,50 @@
 .sheet-spellbook-search label { display: flex; align-items: center; gap: 5px; width: auto; margin: 0; }
 .sheet-spellbook-search input { width: 11em; }
 .sheet-spellbook-search select { width: auto; }
+
+.sheet-page-core .sheet-core-languages { margin-block: 8px; }
+.sheet-core-languages label { display: block; font-weight: 700; }
+.sheet-core-languages textarea { box-sizing: border-box; width: 100%; min-height: 3em; resize: vertical; margin: 0; }
+
+.sheet-cc .sheet-page-magic .sheet-spell-paste {
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid currentColor;
+}
+.sheet-cc .sheet-page-magic .sheet-spell-paste summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+.sheet-cc .sheet-page-magic .sheet-spell-paste label {
+    display: block;
+    margin: 8px 0;
+}
+.sheet-cc .sheet-page-magic .sheet-spell-paste textarea {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+}
+
+
+/* Match the Spellbook controls and hide the link until a spell has a Compendium entry. */
+.sheet-cc .sheet-page-magic .sheet-spell-paste button[type="action"],
+.sheet-cc .sheet-page-magic .sheet-spell-actions .sheet-compendium-button {
+    background: #861217 !important;
+    color: #fff !important;
+    border: 1px solid #a84c50 !important;
+    border-radius: 3px;
+}
+.sheet-cc .sheet-page-magic .sheet-spell-paste button[type="action"] {
+    padding: 5px 10px;
+    cursor: pointer;
+}
+.sheet-cc .sheet-page-magic .sheet-spell-paste button[type="action"]:hover,
+.sheet-cc .sheet-page-magic .sheet-spell-paste button[type="action"]:focus-visible,
+.sheet-cc .sheet-page-magic .sheet-spell-actions .sheet-compendium-button:hover,
+.sheet-cc .sheet-page-magic .sheet-spell-actions .sheet-compendium-button:focus-visible {
+    background: #a52025 !important;
+}
+.sheet-cc .sheet-page-magic .sheet-spell-compendium-link[value=""] ~ .sheet-compendium-button {
+    display: none !important;
+}
