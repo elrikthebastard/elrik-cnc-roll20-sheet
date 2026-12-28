@@ -1,0 +1,24 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict');
+const local=path.join(__dirname,'CC-0.21.54.23.71-TEST.html');
+const html=fs.readFileSync(fs.existsSync(local)?local:path.join(__dirname,'..','sheet.html'),'utf8');
+const worker=html.match(/<script\s+type=["']text\/worker["'][^>]*>([\s\S]*?)<\/script>/i)[1];
+new vm.Script(worker);
+const handlers={}, attrs={}, writes=[];
+const context=vm.createContext({on:(names,cb)=>names.split(/\s+/).forEach(name=>(handlers[name]??=[]).push(cb)),getAttrs:(keys,cb)=>cb(Object.fromEntries(keys.map(k=>[k,attrs[k]??'']))),setAttrs:(updates,options,cb)=>{writes.push({...updates});Object.assign(attrs,updates);cb?.();},console});
+vm.runInContext(worker,context);
+const run=code=>vm.runInContext(code,context);
+const reset=(extra={})=>{for(const k of Object.keys(attrs))delete attrs[k];Object.assign(attrs,{class_structure:'dual',class:'fighter',level:7,experience:85000,character_xp_total:85000,hp:34,hp_max:60,class2:'wizard',class2_state:'active',class2_level:1,class2_xp:'0',class2_xp_adjust_amount:'0',...extra});writes.length=0;};
+const protect=()=>{assert.equal(attrs.level,7);assert.equal(attrs.experience,85000);assert.equal(attrs.character_xp_total,85000);assert.equal(attrs.hp,34);assert.equal(attrs.hp_max,60);for(const w of writes)for(const k of ['class','level','experience','character_xp_total','hp','hp_max'])assert(!Object.hasOwn(w,k),k+' changed');};
+reset({class2_level:3});run('syncDualXPDisplay()');assert.equal(attrs.class2_level,3);assert.equal(attrs.class2_xp,'0');assert.equal(attrs.class2_xp_next_display,'10401');protect();
+reset({class2_xp_adjust_amount:'2,601'});handlers['clicked:class2_xp_add'][0]();assert.equal(attrs.class2_xp,'2601');assert.equal(attrs.class2_level,2);assert.equal(attrs.class2_xp_next_display,'5201');assert.equal(attrs.class2_xp_remaining_display,'2600');protect();
+attrs.class2_xp_adjust_amount='2600';handlers['clicked:class2_xp_add'][0]();assert.equal(attrs.class2_level,3);assert.equal(attrs.class2_xp,'5201');protect();
+attrs.class2_xp_adjust_amount='99999';handlers['clicked:class2_xp_subtract'][0]();assert.equal(attrs.class2_xp,'0');assert.equal(attrs.class2_level,3);protect();
+reset({class2_xp:'10,401'});handlers['change:class2_xp'].at(-1)();assert.equal(attrs.class2_level,4);assert.equal(attrs.class2_xp,'10401');protect();
+reset({class2_state:'training',class2_level:0,class2_xp_adjust_amount:'10401'});handlers['clicked:class2_xp_add'][0]();assert.equal(attrs.class2_level,0);assert.equal(attrs.class2_state,'training');assert.equal(attrs.class2_xp,'10401');assert.equal(attrs.class2_xp_next_display,'-');protect();
+reset({class2_state:'zero',class2_level:0,class2_xp:'5201'});run('queueDualXP(0)');assert.equal(attrs.class2_level,0);protect();
+reset({class_structure:'single',class2_xp_adjust_amount:'2601'});run('queueDualXP(1)');assert.equal(attrs.class2_xp,'0');protect();
+reset({class2_xp_adjust_amount:'-1'});run('queueDualXP(1)');assert.equal(attrs.class2_xp,'0');assert.match(attrs.class2_xp_status,/positive/);protect();
+reset({class2_xp:'abc'});run('queueDualXP(0)');assert.equal(attrs.class2_level,1);assert.match(attrs.class2_xp_status,/whole-number/);protect();
+reset({class2_level:24,class2_xp:'4000001'});run('syncDualXPDisplay()');assert.equal(attrs.class2_xp_next_display,'-');protect();
+console.log('PASS: full worker syntax, real Wizard progression, independent XP, direct edits, add/subtract, multi-level gain, training/zero, existing character protection, single class guard, invalid input, level cap.');
+
