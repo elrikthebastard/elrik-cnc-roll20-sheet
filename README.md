@@ -16,7 +16,11 @@ The sheet automates arithmetic and repetitive bookkeeping where practical. Rules
 
 ## Latest Development Build
 
-**v0.21.54.23.68** is available in this repository.
+**v0.21.54.23.71 TEST** is available on this development branch.
+
+- Independently track and adjust the new class's XP in Dual Class characters.
+- See the next XP threshold and XP remaining; active new classes advance upward without changing existing HP.
+- Preserves the supplied .70 build, including monster improvements and restored spell paste.
 
 - Paste a spell into the Spellbook, preview the fields, and add it as an editable card.
 - Record languages on Core and enter EXP manually on the Monster tab.
@@ -25,7 +29,7 @@ The sheet automates arithmetic and repetitive bookkeeping where practical. Rules
 - Use the Monster tab for creature stat blocks.
 - Roll Intuition as an Intelligence check with its +2 bonus. Live retesting is pending.
 
-See the [release notes](docs/RELEASE-NOTES-0.21.54.23.68.md) for this build.
+See the [release notes](docs/RELEASE-NOTES-0.21.54.23.71.md) for this build.
 
 ## Current Goals
 
